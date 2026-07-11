@@ -581,109 +581,179 @@ export default function Home() {
 
       {/* INSTAGRAM & SOCIAL UPDATES */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center gap-3">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#d4af37] font-bold font-mono">Social Feed</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#d4af37] font-bold font-mono">Social Updates</span>
           <h2 className="font-outfit text-3xl font-extrabold text-white uppercase tracking-tight">
-            Instagram & Live Project Updates
+            Follow Our Latest Projects
           </h2>
           <div className="w-16 h-1 bg-[#d4af37] my-2"></div>
-          <p className="text-sm text-gray-400">
-            Follow our active build updates, material deliveries, and finished designs on site.
+          <p className="text-sm text-gray-300 leading-relaxed">
+            Follow Division Construction on Instagram for project updates, remodel progress, jobsite photos, before-and-after transformations, and construction inspiration across Los Angeles.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* 6-Card Responsive Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           
-          {/* Feed Item 1 */}
+          {/* Card 1: Remodels */}
           <a 
-            href="https://instagram.com/INSTAGRAM_URL_division_construction_la" 
+            href="https://www.instagram.com/division_construction_la/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative aspect-square bg-zinc-900 border border-gray-800 overflow-hidden"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="absolute inset-0 bg-[#090a0f]/60 opacity-20 group-hover:opacity-0 transition duration-300"></div>
-            {/* SVG Illustration of concrete pour */}
-            <svg className="absolute inset-0 w-full h-full p-8 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-              <rect x="10" y="20" width="80" height="60" rx="4" />
-              <line x1="10" y1="50" x2="90" y2="50" strokeDasharray="3 3" />
-              <path d="M 30 50 L 50 35 L 70 50" />
-            </svg>
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 to-transparent flex flex-col text-left">
-              <span className="text-[10px] text-[#d4af37] font-bold font-mono">CONCRETE POUR</span>
-              <span className="text-[9px] text-gray-400">Foundation slab completed in LA Clede</span>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <rect x="15" y="20" width="70" height="50" rx="2" />
+                <path d="M 15 50 L 35 35 L 55 50 L 70 40 L 85 55" />
+                <circle cx="35" cy="30" r="3" fill="#d4af37" className="opacity-50" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">REMODELS</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Silver Lake Luxury Kitchen</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                Quartz countertops, custom matching walnut cabinetry, and ambient LED channel integrations.
+              </p>
             </div>
           </a>
 
-          {/* Feed Item 2 */}
+          {/* Card 2: Additions */}
           <a 
-            href="https://instagram.com/INSTAGRAM_URL_division_construction_la" 
+            href="https://www.instagram.com/division_construction_la/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative aspect-square bg-zinc-900 border border-gray-800 overflow-hidden"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="absolute inset-0 bg-[#090a0f]/60 opacity-20 group-hover:opacity-0 transition duration-300"></div>
-            <svg className="absolute inset-0 w-full h-full p-8 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-              <line x1="20" y1="20" x2="20" y2="80" />
-              <line x1="40" y1="20" x2="40" y2="80" />
-              <line x1="60" y1="20" x2="60" y2="80" />
-              <line x1="80" y1="20" x2="80" y2="80" />
-              <line x1="20" y1="30" x2="80" y2="30" strokeDasharray="2 2" />
-              <line x1="20" y1="60" x2="80" y2="60" strokeDasharray="2 2" />
-            </svg>
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 to-transparent flex flex-col text-left">
-              <span className="text-[10px] text-[#d4af37] font-bold font-mono">FRAMING PHASE</span>
-              <span className="text-[9px] text-gray-400">2-story addition wall studs completed</span>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <path d="M 20 80 L 80 80 L 80 40 L 20 40 Z" />
+                <path d="M 50 40 L 80 20 L 80 40" stroke="#d4af37" />
+                <line x1="20" y1="40" x2="50" y2="20" stroke="#d4af37" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">ADDITIONS</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">West Hollywood 2nd-Story Extension</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                Framing progress on a custom 750 sq ft master suite overlooking the canyon.
+              </p>
             </div>
           </a>
 
-          {/* Feed Item 3 */}
+          {/* Card 3: ADUs */}
           <a 
-            href="https://instagram.com/INSTAGRAM_URL_division_construction_la" 
+            href="https://www.instagram.com/division_construction_la/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative aspect-square bg-zinc-900 border border-gray-800 overflow-hidden"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="absolute inset-0 bg-[#090a0f]/60 opacity-20 group-hover:opacity-0 transition duration-300"></div>
-            <svg className="absolute inset-0 w-full h-full p-8 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-              <circle cx="50" cy="50" r="30" />
-              <path d="M 50 20 L 50 80" />
-              <path d="M 20 50 L 80 50" />
-            </svg>
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 to-transparent flex flex-col text-left">
-              <span className="text-[10px] text-[#d4af37] font-bold font-mono">HVAC PLUMBING</span>
-              <span className="text-[9px] text-gray-400">Copper piping upgrades & duct check</span>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <rect x="10" y="45" width="40" height="35" />
+                <rect x="50" y="45" width="40" height="35" stroke="#d4af37" />
+                <path d="M 10 45 L 30 25 L 50 45" />
+                <path d="M 50 45 L 70 25 L 90 45" stroke="#d4af37" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">ADUs</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Burbank Detached Modern ADU</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                Plumbing utilities tie-in and exterior smooth sand finish stucco application.
+              </p>
             </div>
           </a>
 
-          {/* Feed Item 4 */}
+          {/* Card 4: Jobsite Progress */}
           <a 
-            href="https://instagram.com/INSTAGRAM_URL_division_construction_la" 
+            href="https://www.instagram.com/division_construction_la/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative aspect-square bg-zinc-900 border border-gray-800 overflow-hidden"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="absolute inset-0 bg-[#090a0f]/60 opacity-20 group-hover:opacity-0 transition duration-300"></div>
-            <svg className="absolute inset-0 w-full h-full p-8 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-              <rect x="25" y="25" width="50" height="50" />
-              <line x1="25" y1="25" x2="75" y2="75" />
-              <line x1="75" y1="25" x2="25" y2="75" />
-            </svg>
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 to-transparent flex flex-col text-left">
-              <span className="text-[10px] text-[#d4af37] font-bold font-mono">FINISH PAINT</span>
-              <span className="text-[9px] text-gray-400">Level-4 drywall smooth finish sign-off</span>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <path d="M 10 70 L 90 70" />
+                <circle cx="50" cy="40" r="15" stroke="#d4af37" />
+                <path d="M 35 40 L 65 40" stroke="#d4af37" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">JOBSITE PROGRESS</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Foundation Concrete Pour</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                Inspecting grade beams and steel rebar installation before pouring the structural slab.
+              </p>
+            </div>
+          </a>
+
+          {/* Card 5: Before/After Transformations */}
+          <a 
+            href="https://www.instagram.com/division_construction_la/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
+          >
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <line x1="50" y1="10" x2="50" y2="90" strokeDasharray="3 3" />
+                <rect x="15" y="30" width="25" height="40" />
+                <rect x="60" y="30" width="25" height="40" stroke="#d4af37" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">BEFORE / AFTER</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">La Clede Drywall Finish</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                Watch the rough timber frames morph into seamless, level-4 smooth painted walls.
+              </p>
+            </div>
+          </a>
+
+          {/* Card 6: Construction Updates */}
+          <a 
+            href="https://www.instagram.com/division_construction_la/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
+          >
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
+              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
+                <rect x="20" y="20" width="60" height="60" />
+                <line x1="40" y1="20" x2="40" y2="80" stroke="#d4af37" />
+                <line x1="60" y1="20" x2="60" y2="80" stroke="#d4af37" />
+              </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">CONSTRUCTION UPDATES</span>
+            </div>
+            <div className="text-left">
+              <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Zoned MEP Systems Layout</h4>
+              <p className="text-[10px] text-gray-400 mt-1 leading-normal">
+                PEX plumbing repipes, secondary 200A subpanels, and Title-24 energy compliant designs.
+              </p>
             </div>
           </a>
 
         </div>
 
-        <div className="mt-8 text-center">
+        {/* CTA Follow Button */}
+        <div className="text-center">
           <a 
-            href="https://instagram.com/INSTAGRAM_URL_division_construction_la" 
+            href="https://www.instagram.com/division_construction_la/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#d4af37] hover:underline"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#d4af37] hover:bg-white text-[#090a0f] text-xs uppercase tracking-wider font-extrabold transition duration-300 border border-[#d4af37]"
           >
-            View all Instagram updates @division_construction_la &rarr;
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+            Follow @division_construction_la
           </a>
         </div>
       </section>

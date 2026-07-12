@@ -128,7 +128,7 @@ export default function About() {
       {/* CTA section */}
       <div className="text-center bg-[#111219]/60 border-t border-[#d4af37]/10 pt-16 pb-8">
         <h3 className="font-outfit text-xl font-bold text-white uppercase tracking-wider mb-2">
-          Work with Los Angeles' Premier Tech-Driven Contractor
+          Work with Los Angeles&apos; Premier Tech-Driven Contractor
         </h3>
         <p className="text-xs text-gray-400 max-w-md mx-auto mb-6">
           Schedule your initial design and feasibility site-visit within our active Southern California service area.

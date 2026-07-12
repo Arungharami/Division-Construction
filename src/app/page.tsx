@@ -14,7 +14,9 @@ import {
   Clock, 
   Phone,
   FileText,
-  Workflow
+  Workflow,
+  Play,
+  Camera
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -602,14 +604,30 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <rect x="15" y="20" width="70" height="50" rx="2" />
-                <path d="M 15 50 L 35 35 L 55 50 L 70 40 L 85 55" />
-                <circle cx="35" cy="30" r="3" fill="#d4af37" className="opacity-50" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" 
+                alt="Silver Lake Luxury Kitchen"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loading="lazy"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">REMODELS</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Camera className="w-3.5 h-3.5" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">REMODELS</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Silver Lake Luxury Kitchen</h4>
@@ -626,14 +644,33 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <path d="M 20 80 L 80 80 L 80 40 L 20 40 Z" />
-                <path d="M 50 40 L 80 20 L 80 40" stroke="#d4af37" />
-                <line x1="20" y1="40" x2="50" y2="20" stroke="#d4af37" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <video 
+                src="https://assets.mixkit.co/videos/preview/mixkit-builder-working-at-a-construction-site-39832-large.mp4"
+                poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loop
+                muted
+                playsInline
+                autoPlay
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">ADDITIONS</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Play className="w-3.5 h-3.5 fill-current" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">ADDITIONS</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">West Hollywood 2nd-Story Extension</h4>
@@ -650,15 +687,30 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <rect x="10" y="45" width="40" height="35" />
-                <rect x="50" y="45" width="40" height="35" stroke="#d4af37" />
-                <path d="M 10 45 L 30 25 L 50 45" />
-                <path d="M 50 45 L 70 25 L 90 45" stroke="#d4af37" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" 
+                alt="Burbank Detached Modern ADU"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loading="lazy"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">ADUs</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Camera className="w-3.5 h-3.5" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">ADUs</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Burbank Detached Modern ADU</h4>
@@ -675,14 +727,33 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <path d="M 10 70 L 90 70" />
-                <circle cx="50" cy="40" r="15" stroke="#d4af37" />
-                <path d="M 35 40 L 65 40" stroke="#d4af37" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <video 
+                src="https://assets.mixkit.co/videos/preview/mixkit-hand-holding-a-hammer-and-striking-a-nail-39828-large.mp4"
+                poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loop
+                muted
+                playsInline
+                autoPlay
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">JOBSITE PROGRESS</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Play className="w-3.5 h-3.5 fill-current" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">JOBSITE PROGRESS</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Foundation Concrete Pour</h4>
@@ -699,14 +770,30 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <line x1="50" y1="10" x2="50" y2="90" strokeDasharray="3 3" />
-                <rect x="15" y="30" width="25" height="40" />
-                <rect x="60" y="30" width="25" height="40" stroke="#d4af37" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80" 
+                alt="La Clede Drywall Finish"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loading="lazy"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">BEFORE / AFTER</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Camera className="w-3.5 h-3.5" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">BEFORE / AFTER</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">La Clede Drywall Finish</h4>
@@ -723,14 +810,33 @@ export default function Home() {
             rel="noopener noreferrer"
             className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60"
           >
-            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center">
-              <svg className="w-16 h-16 text-gray-700 group-hover:scale-105 transition duration-300" fill="none" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="1">
-                <rect x="20" y="20" width="60" height="60" />
-                <line x1="40" y1="20" x2="40" y2="80" stroke="#d4af37" />
-                <line x1="60" y1="20" x2="60" y2="80" stroke="#d4af37" />
-              </svg>
+            <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+              <video 
+                src="https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-modern-apartment-41619-large.mp4"
+                poster="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?auto=format&fit=crop&w=600&q=80"
+                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                loop
+                muted
+                playsInline
+                autoPlay
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
-              <span className="absolute top-3 left-3 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[8px] font-mono px-2 py-0.5 uppercase">CONSTRUCTION UPDATES</span>
+              
+              {/* Media Type Icon Badge */}
+              <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80 group-hover:opacity-100 transition duration-200">
+                <Play className="w-3.5 h-3.5 fill-current" />
+              </div>
+              
+              <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider">CONSTRUCTION UPDATES</span>
+              
+              {/* Hover View overlay */}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[#d4af37] scale-75 group-hover:scale-100 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
             </div>
             <div className="text-left">
               <h4 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">Zoned MEP Systems Layout</h4>

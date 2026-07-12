@@ -1,4 +1,5 @@
 import { LeadData, AIScoringResult, generateLeadSummaryAndScore } from './ai';
+import { safeLocalStorage } from './localStorage';
 
 export interface LeadRecord extends LeadData {
   id: string;
@@ -106,10 +107,9 @@ export async function saveLead(lead: LeadData): Promise<LeadRecord> {
   };
 
   if (typeof window !== 'undefined') {
-    const existing = localStorage.getItem('division_leads');
-    const list = existing ? JSON.parse(existing) : [...MOCK_LEADS];
+    const list = safeLocalStorage.getParsedItem<LeadRecord[]>('division_leads', [...MOCK_LEADS]);
     list.unshift(record);
-    localStorage.setItem('division_leads', JSON.stringify(list));
+    safeLocalStorage.setItem('division_leads', JSON.stringify(list));
   }
   
   return record;
@@ -117,34 +117,39 @@ export async function saveLead(lead: LeadData): Promise<LeadRecord> {
 
 export async function getLeads(): Promise<LeadRecord[]> {
   if (typeof window !== 'undefined') {
-    const existing = localStorage.getItem('division_leads');
+    const existing = safeLocalStorage.getItem('division_leads');
     if (existing) {
-      return JSON.parse(existing);
+      return safeLocalStorage.getParsedItem<LeadRecord[]>('division_leads', [...MOCK_LEADS]);
     }
-    localStorage.setItem('division_leads', JSON.stringify(MOCK_LEADS));
+    safeLocalStorage.setItem('division_leads', JSON.stringify(MOCK_LEADS));
   }
   return MOCK_LEADS;
 }
 
 export async function updateLead(updatedLead: LeadRecord): Promise<void> {
   if (typeof window !== 'undefined') {
-    const existing = localStorage.getItem('division_leads');
-    const list = existing ? JSON.parse(existing) : [...MOCK_LEADS];
+    const list = safeLocalStorage.getParsedItem<LeadRecord[]>('division_leads', [...MOCK_LEADS]);
     const index = list.findIndex((l: LeadRecord) => l.id === updatedLead.id);
     if (index !== -1) {
       list[index] = updatedLead;
     } else {
       list.push(updatedLead);
     }
-    localStorage.setItem('division_leads', JSON.stringify(list));
+    safeLocalStorage.setItem('division_leads', JSON.stringify(list));
   }
 }
 
 export async function deleteLead(leadId: string): Promise<void> {
   if (typeof window !== 'undefined') {
-    const existing = localStorage.getItem('division_leads');
-    const list = existing ? JSON.parse(existing) : [...MOCK_LEADS];
+    const list = safeLocalStorage.getParsedItem<LeadRecord[]>('division_leads', [...MOCK_LEADS]);
     const filtered = list.filter((l: LeadRecord) => l.id !== leadId);
-    localStorage.setItem('division_leads', JSON.stringify(filtered));
+    safeLocalStorage.setItem('division_leads', JSON.stringify(filtered));
   }
+}
+
+export async function resetLeads(): Promise<LeadRecord[]> {
+  if (typeof window !== 'undefined') {
+    safeLocalStorage.setItem('division_leads', JSON.stringify(MOCK_LEADS));
+  }
+  return MOCK_LEADS;
 }

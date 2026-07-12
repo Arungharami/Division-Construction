@@ -392,12 +392,12 @@ export default function Home() {
 
             <div className="space-y-4 font-mono text-xs text-gray-300">
               <div>
-                <span className="text-gray-500">// Client Scope Parser</span>
+                <span className="text-gray-500">{"// Client Scope Parser"}</span>
                 <p className="text-white font-sans text-xs bg-[#111219] p-3 border border-gray-800 rounded mt-1">
-                  "I want to remodel my bathroom and add an ADU unit in Burbank. My budget is $250k and I want to start by October."
+                  {"\"I want to remodel my bathroom and add an ADU unit in Burbank. My budget is $250k and I want to start by October.\""}
                 </p>
               </div>
-
+ 
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#111219] p-3 border border-gray-800 rounded">
                   <span className="text-gray-500 text-[10px] block uppercase tracking-wider">AI Classification</span>
@@ -408,11 +408,11 @@ export default function Home() {
                   <span className="text-emerald-400 font-bold text-xs block mt-1">86 / 100 (HOT)</span>
                 </div>
               </div>
-
+ 
               <div>
-                <span className="text-gray-500">// Automated Draft Email Response</span>
+                <span className="text-gray-500">{"// Automated Draft Email Response"}</span>
                 <pre className="text-[10px] text-gray-400 bg-[#111219] p-3 border border-gray-800 rounded mt-1 whitespace-pre-wrap leading-normal font-sans">
-                  "Dear Customer, we received your details for the ADU project in Burbank. We have allocated a Senior PM to review your scope on Tuesday..."
+                  {"\"Dear Customer, we received your details for the ADU project in Burbank. We have allocated a Senior PM to review your scope on Tuesday...\""}
                 </pre>
               </div>
             </div>
@@ -870,7 +870,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">
           <span className="text-xs uppercase tracking-[0.2em] text-[#d4af37] font-bold">Ready to Start?</span>
           <h2 className="font-outfit text-3xl sm:text-5xl font-extrabold text-white uppercase tracking-tight">
-            Let's Build Your Dream Project Together
+            Let&apos;s Build Your Dream Project Together
           </h2>
           <p className="text-sm text-gray-300 max-w-2xl leading-relaxed">
             Whether you want to build a custom detached ADU, remodel your home, or need professional permit management in West Hollywood, Beverly Hills, or Silver Lake. Get started today.

@@ -12,7 +12,7 @@ import {
   ArrowRight,
   ClipboardList
 } from "lucide-react";
-import { generateProposalSummary } from "@/lib/ai";
+import { generateProposalSummary, ProposalSummaryResult } from "@/lib/ai";
 
 export default function AutomationDemo() {
   const [inputText, setInputText] = useState(
@@ -23,7 +23,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
   );
 
   const [parsing, setParsing] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<ProposalSummaryResult | null>(null);
 
   const handleParse = () => {
     setParsing(true);
@@ -165,7 +165,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
                   <div>
                     <span className="text-gray-500 text-[10px] block mb-1">EXTRACTED SCOPES:</span>
                     <ul className="text-[10px] space-y-1 bg-[#111219] p-3 border border-gray-800/60 rounded font-sans leading-relaxed text-gray-400">
-                      {result.scopes.slice(0, 3).map((s: any, idx: number) => (
+                      {result.scopes.slice(0, 3).map((s, idx) => (
                         <li key={idx} className="flex gap-1.5 items-start">
                           <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                           <span>{s.category}</span>

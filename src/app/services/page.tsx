@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ElementType } from "react";
 import { 
-  Hammer, 
-  Layers, 
   Home, 
-  UtensilsCrossed, 
-  Bath, 
+  Layers, 
+  Layout, 
+  Wrench, 
   Scaling, 
   Activity, 
   Droplet, 
@@ -28,7 +27,7 @@ interface ServiceItem {
   category: "build" | "systems" | "coordination";
   description: string;
   bestCustomer: string;
-  icon: any;
+  icon: ElementType;
 }
 
 export default function Services() {

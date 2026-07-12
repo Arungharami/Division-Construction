@@ -28,7 +28,7 @@ export function generateLeadSummaryAndScore(lead: LeadData): AIScoringResult {
   let score = 50; // base score
 
   // Budget scoring
-  const budget = lead.budgetRange.toLowerCase();
+  const budget = lead.budgetRange.toLowerCase().replace(/\$/g, '');
   if (budget.includes('500k') || budget.includes('300k-500k') || budget.includes('1m') || budget.includes('500k-1m')) {
     score += 20;
   } else if (budget.includes('100k-300k')) {
@@ -59,7 +59,10 @@ export function generateLeadSummaryAndScore(lead: LeadData): AIScoringResult {
 
   // Location check (Los Angeles / Southern California)
   const address = lead.address.toLowerCase();
-  const isSoCal = address.includes('los angeles') || address.includes('la') || address.includes('ca') || address.includes('california') || address.includes('pasadena') || address.includes('santa monica') || address.includes('beverly hills') || address.includes('glendale') || address.includes('burbank') || address.includes('woodland') || address.includes('torrance') || address.includes('long beach');
+  const socalKeywords = ['los angeles', 'ca', 'california', 'pasadena', 'santa monica', 'beverly hills', 'glendale', 'burbank', 'woodland', 'torrance', 'long beach', 'west hollywood', 'hollywood', 'venice', 'van nuys', 'reseda', 'inglewood', 'malibu'];
+  const hasSocalKeyword = socalKeywords.some(kw => address.includes(kw));
+  const hasLaAbbreviation = /\bla\b/.test(address);
+  const isSoCal = hasSocalKeyword || hasLaAbbreviation;
   if (isSoCal) {
     score += 10;
   } else {

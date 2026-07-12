@@ -161,10 +161,14 @@ Division-Construction/
 ## 🎯 Current Demonstration Status
 
 This project is a **functional workflow prototype** created for technical reviews and academic presentations.
-*   **Lead Scoring Logic:** Driven by transparent, configurable business rules (scoring budget, timeline, plan readiness, location coordinates, description completeness). No predictive machine learning models are used.
-*   **Data Persistence:** Uses local browser storage (`localStorage`) for sandboxed demonstration.
-*   **Follow-Up Communications:** Template-driven based on lead category classification.
-*   **Production Readiness:** Features like secure login/authentication, database backups, email APIs, and SMS dispatch are labeled as planned roadmap integrations.
+
+### 💾 Data Persistence
+*   **Current (Local Demo Storage):** Uses the browser's local persistent storage (`localStorage`) via a hydration-safe wrapper to store and manage lead records locally.
+*   **Planned (Production Database):** A planned migration will replace the mock client-side adapter with a secure database connection (e.g. Firebase Firestore or PostgreSQL) for shared team access.
+
+### 🤖 Intelligence & Communication
+*   **Current (Template-driven Generation):** Lead scoring, email drafts, and contract value extractions are executed deterministically using transparent business rules and text parsing templates.
+*   **Planned (Generative AI Integration):** Future releases will integrate LLMs (such as Google Gemini API) to dynamically read raw blueprint PDFs, analyze subcontractor notes, and write natural language email responses.
 
 ---
 

@@ -187,15 +187,15 @@ export default function Services() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-12 flex-wrap">
-        {[
+        {([
           { key: "all", label: "All Services" },
           { key: "build", label: "Structural & Finishes" },
           { key: "systems", label: "MEP Systems & Utilities" },
           { key: "coordination", label: "Coordination & Management" }
-        ].map((tab) => (
+        ] as const).map((tab) => (
           <button
             key={tab.key}
-            onClick={() => setFilter(tab.key as any)}
+            onClick={() => setFilter(tab.key)}
             className={`px-4 py-2 text-xs uppercase tracking-wider font-bold border transition-all duration-300 ${
               filter === tab.key 
                 ? "bg-[#d4af37] border-[#d4af37] text-[#090a0f] shadow-lg" 

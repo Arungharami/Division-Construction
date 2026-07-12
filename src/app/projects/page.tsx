@@ -400,15 +400,15 @@ export default function Projects() {
 
         {/* Filter Controls */}
         <div className="flex flex-wrap justify-center gap-3 mb-10 font-mono text-[10px]">
-          {[
+          {([
             { key: "all", label: "All Projects" },
             { key: "adu", label: "ADUs & Conversions" },
             { key: "remodel", label: "Interior Remodels" },
             { key: "commercial", label: "Commercial & Other" }
-          ].map((btn) => (
+          ] as const).map((btn) => (
             <button
               key={btn.key}
-              onClick={() => setFilter(btn.key as any)}
+              onClick={() => setFilter(btn.key)}
               className={`px-4 py-2 uppercase font-extrabold tracking-wider border transition duration-200 rounded-sm cursor-pointer ${
                 filter === btn.key 
                   ? "bg-[#d4af37] border-[#d4af37] text-[#090a0f]" 

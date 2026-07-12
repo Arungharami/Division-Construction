@@ -148,7 +148,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
               <div className="bg-[#090a0f] border border-gray-800 rounded p-6 flex flex-col gap-4 font-mono text-xs text-gray-300 animate-[fadeIn_0.4s_ease-out]">
                 
                 <div className="flex justify-between items-center border-b border-gray-800 pb-3">
-                  <span className="text-gray-500">// Lead-AI.us Parser Result</span>
+                  <span className="text-gray-500">{"// Lead-AI.us Parser Result"}</span>
                   <span className="text-[#d4af37] font-bold">VALUATION: ${result.proposalTotal.toLocaleString()}</span>
                 </div>
 
@@ -202,7 +202,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
                 <Cpu className="w-10 h-10 text-gray-600 mb-3 animate-pulse" />
                 <span className="text-xs uppercase font-bold tracking-widest block">Awaiting Parse Request</span>
                 <p className="text-[11px] max-w-xs mt-2">
-                  Paste raw contract paragraphs on the left and click "Run AI Proposal summary" to extract structural metadata.
+                  Paste raw contract paragraphs on the left and click &quot;Run AI Proposal summary&quot; to extract structural metadata.
                 </p>
               </div>
             )}

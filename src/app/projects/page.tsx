@@ -10,13 +10,106 @@ import {
   ArrowRight, 
   Check, 
   FileText, 
-  FolderLock
+  FolderLock,
+  Play,
+  Camera
 } from "lucide-react";
 import Link from "next/link";
 
 export default function Projects() {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [activeTab, setActiveTab] = useState<"scope" | "ai" | "costs">("scope");
+  const [filter, setFilter] = useState<"all" | "adu" | "remodel" | "commercial">("all");
+
+  const projectsData = [
+    {
+      title: "Garage Retrofit and Conversion in Venice",
+      category: "adu",
+      location: "Venice, Los Angeles, CA",
+      budget: "$165,000",
+      timeline: "4 Months",
+      desc: "This 350 sqft structure used to be a detached garage that got converted into a studio apartment with a complex system of underpins and hold downs for anchoring. The project features custom pine ceiling planks, an EV-powered skylight, new torch down roof, smooth stucco, full kitchen, tiled bathroom, and water-conserving plumbing fixtures. The project is fully compliant with Title 24 requirements. We were able to navigate our way through the Coastal Commission and LADBS to obtain all construction permits.",
+      tags: ["Garage Conversion", "Title 24", "Coastal Commission", "Airbnb Ready"],
+      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-modern-apartment-41619-large.mp4"
+    },
+    {
+      title: "Junior ADU & Bathroom Remodel in Van Nuys",
+      category: "adu",
+      location: "Van Nuys, Los Angeles, CA",
+      budget: "$85,000",
+      timeline: "3 Weeks",
+      desc: "Our team was invited to upgrade structural elements of the roof and foundation on this 400 sqft JADU, improve energy efficiency of the space, and bring all areas up to code. The project took only 3 weeks to complete from initial demo to certificate of occupancy. Second part of the project involved a complete reroof of a portion of a house and upgrades to MEP systems of the dwelling.",
+      tags: ["Junior ADU", "Fast-Track", "MEP Upgrades", "Reroofing"],
+      image: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Complete Interior Remodel of a 1,100 sqft House",
+      category: "remodel",
+      location: "Reseda, Los Angeles, CA",
+      budget: "$145,000",
+      timeline: "3 Months",
+      desc: "We were fortunate to win the bid on this project to upgrade the existing sewer system by eliminating a septic tank and connecting the house to the city sewer system, upgrading plumbing, HVAC, and electric systems to withstand loads from the main dwelling, future JADU and ADU, performing a complete seismic retrofit, and getting it rent-ready on the inside.",
+      tags: ["Full Remodel", "Sewer Hookup", "Seismic Retrofit", "Rent-Ready"],
+      image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "4,000 sqft Inglewood Flip Property",
+      category: "remodel",
+      location: "Inglewood, Los Angeles, CA",
+      budget: "$320,000",
+      timeline: "5 Months",
+      desc: "Division collaborated with a team of investors to tackle this challenging project. Together we transformed this property from a rooming house to a beautiful dwelling suitable for a large family. Open concept dining space was accomplished by a series of complex structural alterations; plumbing, HVAC, and electrical systems were all upgraded to meet the demands of a large household; exterior and interior finishes from paint to stucco were also refreshed.",
+      tags: ["Flip Property", "Open Concept", "Structural Alterations", "Refreshed Finishes"],
+      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-luxury-villa-with-a-swimming-pool-and-palm-trees-40409-large.mp4"
+    },
+    {
+      title: "Malibu JADU",
+      category: "adu",
+      location: "Malibu, CA",
+      budget: "$110,000",
+      timeline: "2.5 Months",
+      desc: "This Junior ADU project combined MEP and structural improvements, interior finish upgrades, and soundproofing work necessary to convert this unit into a comfortable tenant-friendly dwelling. Fully built-in appliances and floor-to-ceiling cabinets make the kitchen space feel seamless and modern. Carpeted floors add extra comfort and warmth to the living space.",
+      tags: ["Malibu JADU", "Soundproofing", "Seamless Kitchen", "Modern Cabinetry"],
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Flexible Space Office",
+      category: "commercial",
+      location: "Los Angeles, CA",
+      budget: "$95,000",
+      timeline: "2 Months",
+      desc: "This project was designed as a flexible office space that would promote productivity and not feel like a workspace. Vaulted ceilings, bi-folding door, skylights, and a large window let plenty of natural light in, making the unit appear more spacious and airy. European cabinets line up the wall allowing for ample storage space. From a building science perspective, efficient insulation, low-E glazing, and reflective roof shingles keep the space thermally balanced throughout the year.",
+      tags: ["Creative Workspace", "Vaulted Ceilings", "Building Science", "Natural Lighting"],
+      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Commercial Projects",
+      category: "commercial",
+      location: "Los Angeles Metro, CA",
+      budget: "Multimillion",
+      timeline: "Varies",
+      desc: "Our team has had an opportunity to work on some unique projects like apartment complexes, hotels, and office buildings located all around Los Angeles. We are experienced in construction of shoring, structural elements, MEPF systems, building envelopes, interior finishes, ADA requirements, and building commissioning.",
+      tags: ["Apartment Complexes", "Hotels", "Shoring & MEPF", "ADA Compliance"],
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-builder-working-at-a-construction-site-39832-large.mp4"
+    },
+    {
+      title: "Custom Fencing Solutions",
+      category: "commercial",
+      location: "Los Angeles, CA",
+      budget: "$25,000",
+      timeline: "2 Weeks",
+      desc: "We provide custom fencing solutions to homeowners. Fence is an element that adds to curb appeal and can boost the overall home value. In one of our projects, we upgraded a fence stopping 4 feet short of the property line, creating extra storage space in the back of the lot and pushing its boundaries out. We opted for a simpler yet tasteful look and went with a painted sheet metal fence.",
+      tags: ["Custom Fencing", "Landscaping Upgrade", "Property Expansion", "Sheet Metal"],
+      image: "https://images.unsplash.com/photo-1558904541-efa8c1a68f6f?auto=format&fit=crop&w=600&q=80"
+    }
+  ];
+
+  const filteredProjects = filter === "all" 
+    ? projectsData 
+    : projectsData.filter((p) => p.category === filter);
 
   const costItems = [
     { name: "Project Management & Site Supervision", value: "$28,500" },
@@ -290,6 +383,118 @@ export default function Projects() {
           </div>
         )}
 
+      </div>
+
+      {/* OTHER PORTFOLIO PROJECTS */}
+      <div className="mb-20 border-t border-gray-800/80 pt-16">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#d4af37] font-bold font-mono">Completed Builds</span>
+          <h2 className="font-outfit text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight mt-1">
+            Our Portfolio Projects
+          </h2>
+          <div className="w-12 h-0.5 bg-[#d4af37] mx-auto my-3"></div>
+          <p className="text-xs text-gray-400 leading-relaxed">
+            Browse through some of our completed ADU conversions, interior remodels, and commercial services in Los Angeles.
+          </p>
+        </div>
+
+        {/* Filter Controls */}
+        <div className="flex flex-wrap justify-center gap-3 mb-10 font-mono text-[10px]">
+          {[
+            { key: "all", label: "All Projects" },
+            { key: "adu", label: "ADUs & Conversions" },
+            { key: "remodel", label: "Interior Remodels" },
+            { key: "commercial", label: "Commercial & Other" }
+          ].map((btn) => (
+            <button
+              key={btn.key}
+              onClick={() => setFilter(btn.key as any)}
+              className={`px-4 py-2 uppercase font-extrabold tracking-wider border transition duration-200 rounded-sm cursor-pointer ${
+                filter === btn.key 
+                  ? "bg-[#d4af37] border-[#d4af37] text-[#090a0f]" 
+                  : "border-gray-800 text-gray-400 hover:border-[#d4af37]/40 hover:text-white"
+              }`}
+            >
+              {btn.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Grid of Projects */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <div 
+              key={idx}
+              className="glass-panel p-4 flex flex-col gap-4 rounded hover:border-[#d4af37]/40 transition duration-300 group relative overflow-hidden bg-[#111219]/60 border border-gray-800/80"
+            >
+              {/* Media Container */}
+              <div className="relative aspect-video bg-zinc-950 border border-gray-800/80 overflow-hidden flex items-center justify-center rounded-sm">
+                {project.video ? (
+                  <video 
+                    src={project.video}
+                    poster={project.image}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    loop
+                    muted
+                    playsInline
+                    autoPlay
+                  />
+                ) : (
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    loading="lazy"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] to-transparent opacity-60"></div>
+                
+                {/* Media Icon Badge */}
+                <div className="absolute top-3 right-3 bg-black/60 text-white/90 p-1.5 rounded-full backdrop-blur-md border border-white/10 opacity-80">
+                  {project.video ? <Play className="w-3 h-3 fill-current" /> : <Camera className="w-3 h-3" />}
+                </div>
+
+                <span className="absolute top-3 left-3 bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 text-[8px] font-mono px-2 py-0.5 uppercase tracking-wider rounded-sm">
+                  {project.category}
+                </span>
+              </div>
+
+              {/* Title & Metadata */}
+              <div className="flex flex-col gap-2 text-left flex-grow">
+                <div className="flex items-center gap-1 text-[9px] font-mono text-gray-500 uppercase">
+                  <MapPin className="w-3 h-3 text-[#d4af37]" /> {project.location}
+                </div>
+                
+                <h4 className="font-outfit text-sm font-bold text-white uppercase tracking-wider group-hover:text-[#d4af37] transition duration-200">
+                  {project.title}
+                </h4>
+                
+                <p className="text-[10px] text-gray-400 leading-relaxed line-clamp-4 flex-grow">
+                  {project.desc}
+                </p>
+
+                {/* Details strip */}
+                <div className="flex justify-between border-t border-gray-800/60 pt-3 mt-1 font-mono text-[9px] text-gray-400">
+                  <div className="flex items-center gap-1">
+                    <DollarSign className="w-3.5 h-3.5 text-[#d4af37]/80" /> Budget: <strong className="text-white">{project.budget}</strong>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#d4af37]/80" /> Duration: <strong className="text-white">{project.timeline}</strong>
+                  </div>
+                </div>
+
+                {/* Badges */}
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {project.tags.map((tag, tIdx) => (
+                    <span key={tIdx} className="bg-white/[0.03] border border-white/[0.06] text-[8px] text-gray-500 font-mono px-1.5 py-0.5 uppercase tracking-wide rounded-sm">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* CTA bottom */}

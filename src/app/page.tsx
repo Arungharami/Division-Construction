@@ -62,17 +62,17 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="relative pt-20 pb-24 md:pt-32 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="flex flex-col items-center justify-center gap-12 text-center max-w-4xl mx-auto">
           
-          {/* Left Text */}
-          <div className="lg:col-span-7 flex flex-col gap-6 text-left">
+          {/* Centered Text */}
+          <div className="flex flex-col items-center gap-6 text-center">
             
             {/* Lead AI Automation Badge */}
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex self-start items-center gap-2 px-3 py-1 bg-[#d4af37]/10 border border-[#d4af37]/30 text-xs font-semibold uppercase tracking-widest text-[#d4af37]"
+              className="inline-flex items-center gap-2 px-3 py-1 bg-[#d4af37]/10 border border-[#d4af37]/30 text-[10px] font-bold uppercase tracking-widest text-[#d4af37] rounded-sm"
             >
               <Cpu className="w-3.5 h-3.5 animate-pulse text-[#d4af37]" />
               Lead-AI.us Automated Workflow
@@ -82,7 +82,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] uppercase"
+              className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.2] uppercase text-center"
             >
               Build Smarter.<br />
               Remodel Better.<br />
@@ -95,7 +95,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl"
+              className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-2xl text-center"
             >
               Division Construction helps homeowners, investors, and developers plan, permit, remodel, and build high-quality construction projects across Los Angeles with professional project management and AI-powered communication support.
             </motion.p>
@@ -105,7 +105,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex flex-wrap gap-4 mt-4"
+              className="flex flex-wrap justify-center gap-4 mt-2"
             >
               <Link
                 href="/intake"
@@ -133,7 +133,7 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-2"
+              className="mt-2 text-center"
             >
               <Link 
                 href="/automation-demo" 
@@ -146,13 +146,13 @@ export default function Home() {
 
           </div>
 
-          {/* Right 3D Wireframe Visual Column */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[400px]">
+          {/* 3D Wireframe Visual Column */}
+          <div className="relative flex items-center justify-center min-h-[360px] w-full">
             <motion.div 
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1 }}
-              className="relative w-full max-w-[420px] aspect-square flex items-center justify-center"
+              className="relative w-full max-w-[360px] aspect-square flex items-center justify-center"
             >
               {/* Rotating Blueprint Wireframe */}
               <div className="absolute inset-0 border border-[#d4af37]/20 rounded-full animate-[spin_40s_linear_infinite] pointer-events-none">
@@ -161,10 +161,10 @@ export default function Home() {
               </div>
 
               {/* Inner 3D Box Mock */}
-              <div className="w-64 h-64 border border-[#d4af37]/30 relative rounded-lg flex items-center justify-center bg-[#111219]/60 glass-panel shadow-2xl">
+              <div className="w-56 h-56 border border-[#d4af37]/30 relative rounded-lg flex items-center justify-center bg-[#111219]/60 glass-panel shadow-2xl">
                 
                 {/* 3D Lines Sketch of House Structure */}
-                <svg className="w-48 h-48 text-[#d4af37]/80 opacity-70" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
+                <svg className="w-40 h-40 text-[#d4af37]/80 opacity-70" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
                   {/* Isometric Ground Grid */}
                   <path d="M 50 90 L 90 70 L 50 50 L 10 70 Z" strokeDasharray="3 3" />
                   <path d="M 50 70 L 90 50 L 50 30 L 10 50 Z" strokeDasharray="3 3" />

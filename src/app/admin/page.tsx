@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { 
   getLeads, 
   updateLead, 
@@ -42,7 +42,7 @@ export default function Admin() {
     "Proposal Sent", "Follow-Up", "Converted", "Closed"
   ];
 
-  const fetchLeads = async () => {
+  const fetchLeads = useCallback(async () => {
     const list = await getLeads();
     setLeads(list);
     if (list.length > 0 && !selectedLead) {
@@ -50,12 +50,27 @@ export default function Admin() {
       setEditingNotes(list[0].notes || "");
       setEditingSummary(list[0].aiSummary || "");
     }
-  };
+  }, [selectedLead]);
 
   useEffect(() => {
+    let active = true;
     if (isAuthenticated) {
-      fetchLeads();
+      getLeads().then((list) => {
+        if (!active) return;
+        setLeads(list);
+        if (list.length > 0) {
+          setSelectedLead((prev) => {
+            if (prev) return prev;
+            setEditingNotes(list[0].notes || "");
+            setEditingSummary(list[0].aiSummary || "");
+            return list[0];
+          });
+        }
+      });
     }
+    return () => {
+      active = false;
+    };
   }, [isAuthenticated]);
 
   const handleLogin = (e: React.FormEvent) => {

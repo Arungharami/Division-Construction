@@ -23,19 +23,29 @@ export interface AIScoringResult {
   followUpEmail: string;
 }
 
+export function clampScore(score: number): number {
+  return Math.max(0, Math.min(100, score));
+}
+
 export function generateLeadSummaryAndScore(lead: LeadData): AIScoringResult {
   // 1. Calculate Score
   let score = 50; // base score
 
-  // Budget scoring
-  const budget = lead.budgetRange.toLowerCase().replace(/\$/g, '');
-  if (budget.includes('500k') || budget.includes('300k-500k') || budget.includes('1m') || budget.includes('500k-1m')) {
+  // Budget scoring (normalize by lowercase, stripping $, commas, and whitespace)
+  const budget = lead.budgetRange
+    .toLowerCase()
+    .replace(/[\$,]/g, '')
+    .replace(/\s+/g, '');
+
+  if (budget === '500k-1m' || budget === '500k' || budget === '1m') {
     score += 20;
-  } else if (budget.includes('100k-300k')) {
+  } else if (budget === '300k-500k' || budget === '300k') {
+    score += 20;
+  } else if (budget === '100k-300k') {
     score += 15;
-  } else if (budget.includes('50k-100k')) {
+  } else if (budget === '50k-100k') {
     score += 5;
-  } else if (budget.includes('less than 50k')) {
+  } else if (budget === 'lessthan50k') {
     score -= 10;
   }
 
@@ -58,11 +68,20 @@ export function generateLeadSummaryAndScore(lead: LeadData): AIScoringResult {
   }
 
   // Location check (Los Angeles / Southern California)
-  const address = lead.address.toLowerCase();
-  const socalKeywords = ['los angeles', 'ca', 'california', 'pasadena', 'santa monica', 'beverly hills', 'glendale', 'burbank', 'woodland', 'torrance', 'long beach', 'west hollywood', 'hollywood', 'venice', 'van nuys', 'reseda', 'inglewood', 'malibu'];
-  const hasSocalKeyword = socalKeywords.some(kw => address.includes(kw));
-  const hasLaAbbreviation = /\bla\b/.test(address);
-  const isSoCal = hasSocalKeyword || hasLaAbbreviation;
+  const address = lead.address.trim().toLowerCase();
+  let isSoCal = false;
+  if (address) {
+    const socalCities = [
+      'los angeles', 'pasadena', 'santa monica', 'beverly hills',
+      'glendale', 'burbank', 'west hollywood', 'hollywood',
+      'long beach', 'torrance', 'inglewood', 'malibu',
+      'van nuys', 'woodland hills', 'reseda', 'venice'
+    ];
+    const hasSocalCity = socalCities.some(city => address.includes(city));
+    const hasLaWord = /\bla\b/.test(address);
+    isSoCal = hasSocalCity || hasLaWord;
+  }
+
   if (isSoCal) {
     score += 10;
   } else {
@@ -79,7 +98,7 @@ export function generateLeadSummaryAndScore(lead: LeadData): AIScoringResult {
   }
 
   // Cap score between 0 and 100
-  score = Math.max(0, Math.min(100, score));
+  score = clampScore(score);
 
   // Determine Category and Urgency
   let category: 'Hot' | 'Warm' | 'Cold' = 'Cold';

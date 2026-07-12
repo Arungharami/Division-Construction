@@ -149,7 +149,7 @@ Division-Construction/
 │   │   └── services/          # Services Catalog
 │   └── lib/                   # Business Logic & Utility Classes
 │       ├── ai.ts              # Scoring rules, Email Generator, Proposal Parser
-│       ├── firebase.ts        # Production connection wrappers
+│       ├── firebase.ts        # demonstration lead-data adapter retained for future production replacement
 │       └── localStorage.ts    # Hydration-safe local database utility
 ├── package.json               # Dependencies & Build scripts
 ├── tsconfig.json              # TypeScript compilation rules

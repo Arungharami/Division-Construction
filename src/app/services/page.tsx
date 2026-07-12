@@ -17,7 +17,10 @@ import {
   Briefcase, 
   TrendingUp, 
   FileCheck2,
-  ChevronRight
+  ChevronRight,
+  UtensilsCrossed,
+  Bath,
+  Hammer
 } from "lucide-react";
 import Link from "next/link";
 

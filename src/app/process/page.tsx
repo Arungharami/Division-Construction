@@ -4,10 +4,9 @@ import { useState, ElementType } from "react";
 import { 
   PhoneCall, 
   MapPin, 
-  FileSpreadsheet, 
-  Briefcase, 
-  FileSignature, 
-  Calendar, 
+  Search, 
+  Calculator, 
+  DraftingCompass, 
   Hammer, 
   ShieldAlert, 
   CheckCircle2, 

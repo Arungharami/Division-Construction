@@ -12,7 +12,7 @@ import {
   ArrowRight,
   ClipboardList
 } from "lucide-react";
-import { generateProposalSummary } from "@/lib/ai";
+import { generateProposalSummary, ProposalSummaryResult } from "@/lib/ai";
 
 export default function AutomationDemo() {
   const [inputText, setInputText] = useState(
@@ -23,7 +23,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
   );
 
   const [parsing, setParsing] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<ProposalSummaryResult | null>(null);
 
   const handleParse = () => {
     setParsing(true);
@@ -148,7 +148,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
               <div className="bg-[#090a0f] border border-gray-800 rounded p-6 flex flex-col gap-4 font-mono text-xs text-gray-300 animate-[fadeIn_0.4s_ease-out]">
                 
                 <div className="flex justify-between items-center border-b border-gray-800 pb-3">
-                  <span className="text-gray-500">// Lead-AI.us Parser Result</span>
+                  <span className="text-gray-500">{"// Lead-AI.us Parser Result"}</span>
                   <span className="text-[#d4af37] font-bold">VALUATION: ${result.proposalTotal.toLocaleString()}</span>
                 </div>
 
@@ -165,7 +165,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
                   <div>
                     <span className="text-gray-500 text-[10px] block mb-1">EXTRACTED SCOPES:</span>
                     <ul className="text-[10px] space-y-1 bg-[#111219] p-3 border border-gray-800/60 rounded font-sans leading-relaxed text-gray-400">
-                      {result.scopes.slice(0, 3).map((s: any, idx: number) => (
+                      {result.scopes.slice(0, 3).map((s, idx) => (
                         <li key={idx} className="flex gap-1.5 items-start">
                           <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                           <span>{s.category}</span>
@@ -202,7 +202,7 @@ Note: City permit checks, planning stamp fees, and architectural calculations ar
                 <Cpu className="w-10 h-10 text-gray-600 mb-3 animate-pulse" />
                 <span className="text-xs uppercase font-bold tracking-widest block">Awaiting Parse Request</span>
                 <p className="text-[11px] max-w-xs mt-2">
-                  Paste raw contract paragraphs on the left and click "Run AI Proposal summary" to extract structural metadata.
+                  Paste raw contract paragraphs on the left and click &quot;Run AI Proposal summary&quot; to extract structural metadata.
                 </p>
               </div>
             )}

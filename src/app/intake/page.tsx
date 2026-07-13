@@ -17,6 +17,16 @@ import {
 import Link from "next/link";
 import { saveLead } from "@/lib/firebase";
 
+interface IntakeAIResult {
+  id: string;
+  score: number;
+  urgency: 'Low' | 'Medium' | 'High';
+  category: 'New' | 'Reviewed' | 'Consultation Scheduled' | 'Estimate Needed' | 'Proposal Sent' | 'Follow-Up' | 'Converted' | 'Closed';
+  summary: string;
+  suggestedAction: string;
+  followUpEmail: string;
+}
+
 export default function Intake() {
   const [formData, setFormData] = useState({
     name: "",
@@ -36,7 +46,7 @@ export default function Intake() {
   const [files, setFiles] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [aiResult, setAiResult] = useState<any>(null);
+  const [aiResult, setAiResult] = useState<IntakeAIResult | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;

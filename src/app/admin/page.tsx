@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { 
   getLeads, 
   updateLead, 
   deleteLead, 
+  resetLeads,
   LeadRecord 
 } from "@/lib/firebase";
 import { 
@@ -22,7 +23,8 @@ import {
   Trash2,
   CheckCircle,
   FileCheck2,
-  RefreshCw
+  RefreshCw,
+  AlertTriangle
 } from "lucide-react";
 
 export default function Admin() {
@@ -33,13 +35,14 @@ export default function Admin() {
   const [editingNotes, setEditingNotes] = useState("");
   const [editingSummary, setEditingSummary] = useState("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [showScoreBreakdown, setShowScoreBreakdown] = useState(false);
 
   const stages: LeadRecord['status'][] = [
     "New", "Reviewed", "Consultation Scheduled", "Estimate Needed", 
     "Proposal Sent", "Follow-Up", "Converted", "Closed"
   ];
 
-  const fetchLeads = async () => {
+  const fetchLeads = useCallback(async () => {
     const list = await getLeads();
     setLeads(list);
     if (list.length > 0 && !selectedLead) {
@@ -47,12 +50,27 @@ export default function Admin() {
       setEditingNotes(list[0].notes || "");
       setEditingSummary(list[0].aiSummary || "");
     }
-  };
+  }, [selectedLead]);
 
   useEffect(() => {
+    let active = true;
     if (isAuthenticated) {
-      fetchLeads();
+      getLeads().then((list) => {
+        if (!active) return;
+        setLeads(list);
+        if (list.length > 0) {
+          setSelectedLead((prev) => {
+            if (prev) return prev;
+            setEditingNotes(list[0].notes || "");
+            setEditingSummary(list[0].aiSummary || "");
+            return list[0];
+          });
+        }
+      });
     }
+    return () => {
+      active = false;
+    };
   }, [isAuthenticated]);
 
   const handleLogin = (e: React.FormEvent) => {
@@ -119,6 +137,20 @@ export default function Admin() {
     }
   };
 
+  const handleResetDemoData = async () => {
+    if (!confirm("Are you sure you want to reset all dashboard leads to default mock entries? This will delete custom records.")) return;
+    const defaultLeads = await resetLeads();
+    setLeads(defaultLeads);
+    if (defaultLeads.length > 0) {
+      setSelectedLead(defaultLeads[0]);
+      setEditingNotes(defaultLeads[0].notes || "");
+      setEditingSummary(defaultLeads[0].aiSummary || "");
+    } else {
+      setSelectedLead(null);
+    }
+    alert("Sandbox data restored to default mock leads.");
+  };
+
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
@@ -170,7 +202,7 @@ export default function Admin() {
   }
 
   return (
-    <div className="blueprint-grid min-h-screen py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-6 text-left">
+    <div className="blueprint-grid min-h-screen py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-6 text-left animate-[fadeIn_0.4s_ease-out]">
       
       {/* Dashboard Top Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-800 pb-4">
@@ -184,11 +216,32 @@ export default function Admin() {
           </h1>
         </div>
 
-        <button 
-          onClick={fetchLeads} 
-          className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-800 text-[10px] font-mono uppercase text-gray-400 hover:text-white transition bg-[#090a0f]"
+        <div className="flex gap-2">
+          <button 
+            onClick={fetchLeads} 
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-800 text-[10px] font-mono uppercase text-gray-400 hover:text-white transition bg-[#090a0f] cursor-pointer"
+          >
+            <RefreshCw className="w-3 h-3" /> Refresh Leads
+          </button>
+        </div>
+      </div>
+
+      {/* Demo Warning Banner */}
+      <div className="bg-[#d4af37]/10 border border-[#d4af37]/30 p-4 text-xs text-gray-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 rounded">
+        <div className="flex gap-2.5 items-start">
+          <AlertTriangle className="w-4 h-4 text-[#d4af37] flex-shrink-0 mt-0.5" />
+          <div>
+            <strong className="text-white uppercase tracking-wider text-[10px] block">Demonstration Dashboard (Sandbox Mode)</strong>
+            <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+              This dashboard operates on browser local storage. Production database sync, SendGrid email APIs, and SMS dispatch are currently simulated. <strong className="text-[#d4af37]">Production-grade authentication is required before commercial use.</strong>
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={handleResetDemoData}
+          className="px-3.5 py-1.5 bg-[#d4af37] hover:bg-white text-[#090a0f] text-[10px] font-bold uppercase tracking-wider transition whitespace-nowrap cursor-pointer border border-[#d4af37]"
         >
-          <RefreshCw className="w-3 h-3" /> Refresh Leads
+          Reset Demo Data
         </button>
       </div>
 
@@ -291,11 +344,99 @@ export default function Admin() {
 
                   <button 
                     onClick={() => handleDeleteLead(selectedLead.id)} 
-                    className="text-[10px] text-red-400 hover:text-red-300 font-mono flex items-center gap-1 transition"
+                    className="text-[10px] text-red-400 hover:text-red-300 font-mono flex items-center gap-1 transition cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" /> Delete Record
                   </button>
                 </div>
+              </div>
+
+              {/* Expandable Lead Score Breakdown */}
+              <div className="border border-gray-800 bg-[#090a0f] rounded overflow-hidden">
+                <button
+                  onClick={() => setShowScoreBreakdown(!showScoreBreakdown)}
+                  className="w-full flex justify-between items-center px-4 py-2.5 text-xs text-gray-300 hover:text-white transition bg-[#0d0e15] border-none outline-none cursor-pointer"
+                >
+                  <span className="flex items-center gap-1.5 font-bold uppercase text-[10px] text-[#d4af37]">
+                    <Cpu className="w-3.5 h-3.5" />
+                    How this lead score was calculated (Score: {selectedLead.leadScore}/100)
+                  </span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500 font-mono">
+                    {showScoreBreakdown ? "Hide Details ▲" : "Show Details ▼"}
+                  </span>
+                </button>
+                
+                {showScoreBreakdown && (
+                  <div className="p-4 border-t border-gray-800 text-[11px] text-gray-400 space-y-3 leading-relaxed">
+                    <p className="font-semibold text-white uppercase text-[9px] tracking-widest font-mono">
+                      Transparent, Configurable, Rule-Based Lead Qualification:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[10px]">
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">1. Base Score: 50 pts</span>
+                        <span className="text-gray-500 mt-0.5 block">Standard default starting point</span>
+                      </div>
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">2. Budget Fit:</span>
+                        <span className="text-white mt-0.5 block">
+                          {selectedLead.budgetRange.includes("500k") || selectedLead.budgetRange.includes("300k-500k") || selectedLead.budgetRange.includes("1m") || selectedLead.budgetRange.includes("500k-1m") || selectedLead.budgetRange.includes("1M")
+                            ? "Over $300k: +20 pts (High Margin)"
+                            : selectedLead.budgetRange.includes("100k-300k")
+                              ? "$100k - $300k: +15 pts (Medium Build)"
+                              : selectedLead.budgetRange.includes("50k-100k")
+                                ? "$50k - $100k: +5 pts"
+                                : "Less than $50k: -10 pts"
+                          }
+                        </span>
+                      </div>
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">3. Plan Readiness:</span>
+                        <span className="text-white mt-0.5 block">
+                          {selectedLead.hasPlans.toLowerCase().includes("ready") || selectedLead.hasPlans.toLowerCase() === "yes, ready"
+                            ? "Plans Ready: +15 pts"
+                            : selectedLead.hasPlans.toLowerCase().includes("process") || selectedLead.hasPlans.toLowerCase().includes("design")
+                              ? "Design Process: +8 pts"
+                              : "No Plans Yet: +0 pts"
+                          }
+                        </span>
+                      </div>
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">4. Timeline Urgency:</span>
+                        <span className="text-white mt-0.5 block">
+                          {selectedLead.timeline.toLowerCase().includes("immediate") || selectedLead.timeline.toLowerCase().includes("now") || selectedLead.timeline.toLowerCase().includes("1-2 months")
+                            ? "1-2 Months/Immediate: +15 pts"
+                            : selectedLead.timeline.toLowerCase().includes("2-6 months") || selectedLead.timeline.toLowerCase().includes("3 months")
+                              ? "2-6 Months: +10 pts"
+                              : "Planning / 6+ Months: +2 pts"
+                          }
+                        </span>
+                      </div>
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">5. Service Location:</span>
+                        <span className="text-white mt-0.5 block">
+                          {selectedLead.address.toLowerCase().includes("los angeles") || selectedLead.address.toLowerCase().includes("la") || selectedLead.address.toLowerCase().includes("ca") || selectedLead.address.toLowerCase().includes("california") || selectedLead.address.toLowerCase().includes("santa monica") || selectedLead.address.toLowerCase().includes("west hollywood") || selectedLead.address.toLowerCase().includes("beverly hills") || selectedLead.address.toLowerCase().includes("pasadena") || selectedLead.address.toLowerCase().includes("glendale") || selectedLead.address.toLowerCase().includes("burbank")
+                            ? "Southern California Match: +10 pts"
+                            : "Out of Service Boundary: -15 pts"
+                          }
+                        </span>
+                      </div>
+                      <div className="bg-[#111219] p-2 border border-gray-800 rounded">
+                        <span className="text-[#d4af37] block font-bold">6. Scope Completeness:</span>
+                        <span className="text-white mt-0.5 block">
+                          {selectedLead.description.length > 50
+                            ? "Detailed (>50 chars): +10 pts"
+                            : selectedLead.description.length > 10
+                              ? "Brief (>10 chars): +5 pts"
+                              : "Vague (<10 chars): -5 pts"
+                          }
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-[9px] text-gray-500 italic mt-1 leading-normal">
+                      Note: Final lead scores are mathematically capped between 0 and 100.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Scope details */}

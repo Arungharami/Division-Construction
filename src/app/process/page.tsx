@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ElementType } from "react";
 import { 
   PhoneCall, 
   MapPin, 
@@ -21,7 +21,7 @@ interface ProcessStep {
   desc: string;
   expectText: string;
   timeline: string;
-  icon: any;
+  icon: ElementType;
 }
 
 export default function Process() {

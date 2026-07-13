@@ -265,14 +265,14 @@ export default function Projects() {
 
         {/* Tab Selection */}
         <div className="flex justify-center border-b border-gray-800 mb-8">
-          {[
+          {([
             { key: "scope", label: "Scope of Work" },
             { key: "costs", label: "Cost Breakdown" },
             { key: "ai", label: "Lead-AI.us Integration" }
-          ].map((tab) => (
+          ] as const).map((tab) => (
             <button
               key={tab.key}
-              onClick={() => setActiveTab(tab.key as any)}
+              onClick={() => setActiveTab(tab.key)}
               className={`px-6 py-3 text-xs uppercase tracking-wider font-bold border-b-2 transition duration-200 ${
                 activeTab === tab.key 
                   ? "border-[#d4af37] text-[#d4af37]" 
@@ -358,7 +358,7 @@ export default function Projects() {
 
             {/* AI Sandbox visualization preview */}
             <div className="bg-[#090a0f] p-6 border border-gray-800 rounded flex flex-col gap-3 font-mono text-xs">
-              <span className="text-gray-500">// Lead-AI.us Admin Log</span>
+              <span className="text-gray-500">{"// Lead-AI.us Admin Log"}</span>
               
               <div className="bg-[#111219] p-3 border border-gray-800/80 rounded space-y-2">
                 <div className="flex justify-between text-[10px]">
@@ -400,15 +400,15 @@ export default function Projects() {
 
         {/* Filter Controls */}
         <div className="flex flex-wrap justify-center gap-3 mb-10 font-mono text-[10px]">
-          {[
+          {([
             { key: "all", label: "All Projects" },
             { key: "adu", label: "ADUs & Conversions" },
             { key: "remodel", label: "Interior Remodels" },
             { key: "commercial", label: "Commercial & Other" }
-          ].map((btn) => (
+          ] as const).map((btn) => (
             <button
               key={btn.key}
-              onClick={() => setFilter(btn.key as any)}
+              onClick={() => setFilter(btn.key)}
               className={`px-4 py-2 uppercase font-extrabold tracking-wider border transition duration-200 rounded-sm cursor-pointer ${
                 filter === btn.key 
                   ? "bg-[#d4af37] border-[#d4af37] text-[#090a0f]" 
